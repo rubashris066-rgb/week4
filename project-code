@@ -1,0 +1,182 @@
+Project 1: Employee Data Analysis
+1. Project structure
+Create a folder named Employee_Project.
+Employee_Project/
+│
+├── employee.csv
+├── employee_analysis.py
+└── results.csv
+2. Install libraries
+Open your terminal:
+pip install pandas matplotlib
+3. Create employee.csv
+Enter this sample data and save it as employee.csv.
+ID,Name,Department,Salary
+101,Arun,IT,35000
+102,Ravi,HR,25000
+103,Priya,IT,45000
+104,Divya,Finance,40000
+105,Kumar,HR,30000
+106,Anu,Finance,50000
+107,Mani,IT,55000
+4. Complete Python program
+Create employee_analysis.py.
+        print("\nDepartment Count:")  
+print(self.data["Department"].value_counts())   
+def filter_salary(self, threshold):
+result = self.data[self.data["Salary"] > threshold] 
+print("\nEmployees Above Salary", threshold)
+print(result.to_string(index=False))
+result.to_csv("results.csv", index=False)       
+print("Results saved to results.csv")
+def run(self):
+while True:
+print("\n--- EMPLOYEE DATA ANALYSIS ---")
+print("1. Display Employees")  
+print("2. Average Salary")  
+print("3. Department Count") 
+print("4. Filter Salary")
+print("5. Exit")   
+choice = input("Enter choice: ")  
+if choice == "1":  
+self.display_employees()   
+elif choice == "2":
+self.average_salary()
+elif choice == "3":
+self.department_count()    
+elif choice == "4":   
+amount = float(input("Enter salary threshold: "))        
+self.filter_salary(amount)      
+elif choice == "5":         
+print("Thank You")       
+break       
+else:
+print("Invalid Choice")project = EmployeeAnalysis("employee.csv")project.run()
+5. Sample output
+--- EMPLOYEE DATA ANALYSIS ---
+1. Display Employees
+2. Average Salary
+3. Department Count
+4. Filter Salary
+5. Exit
+Enter choice: 2
+Average Salary: 40000.0
+Enter choice: 3
+Department Count:
+IT         3
+HR         2
+Finance    2
+Enter choice: 4
+Enter salary threshold: 40000
+Employees Above Salary 40000
+ID  Name  Department  Salary
+103 Priya IT          45000
+106 Anu   Finance     50000
+107 Mani  IT          55000
+Results saved to results.csv
+Skills gained: Classes, constructors, Pandas, CSV reading, filtering and CSV exporting.
+Project 2: COVID-19 Data Tracker
+1. Project structure
+Create a folder named COVID_Project.
+COVID_Project/
+│
+├── covid_data.csv
+└── covid_tracker.py
+2. Install libraries
+pip install pandas matplotlib
+3. Dataset
+Download the COVID-19 dataset from Our World in Data:
+Our World in Data – COVID-19 DatasetDownload owid-covid-data.csv and rename it to covid_data.csv.
+Keep it in the project folder.
+4. Complete Python program
+Create covid_tracker.py.
+import pandas as pd
+import matplotlib.pyplot as pltclass CovidTracker:  
+def __init__(self, filename):    
+self.filename = filename   
+self.data = pd.read_csv(filename) 
+def top_countries(self): 
+latest = self.data.dropna(subset=["total_cases"]).sort_values("date")   
+latest = latest.groupby("location").tail(1)      
+latest = latest[~latest["location"].isin(["World", "Asia", "Europe","Africa", "North America","South America", "Oceania"])]    
+top5 = latest.nlargest(5, "total_cases")    
+print("\nTOP 5 COUNTRIES BY TOTAL CASES")   
+print(top5[["location", "total_cases"]] .to_string(index=False))   
+return top5
+5. Expected output
+--- COVID-19 DATA TRACKER ---
+1. Display Top 5 Countries
+2. Show Bar Chart
+3. Save Results
+4. Exit
+Enter choice: 1
+TOP 5 COUNTRIES BY TOTAL CASES
+       location    total_cases
+           USA       ...
+         India       ...
+        France       ...
+       Germany       ...
+        Brazil       ...
+The actual rankings and numbers depend on the dataset version and its latest available records.
+The code excludes regional aggregates, but the dataset should also be checked for special entries before interpreting rankings.
+When you select option 2, a Matplotlib bar chart will appear. Option 3 saves the results in covid_results.csv.
+Skills gained: Pandas, data cleaning, CSV handling, filtering, grouping and data visualization.
+Project 3: Email Automation Tool
+1. Project structure
+Create a folder named Email_Project.
+Email_Project/
+│
+├── students.csv
+└── email_automation.py
+2. Create students.csv
+Name,Email
+Arun,arun@example.com
+Priya,priya@example.com
+Divya,divya@example.com
+These are example addresses. Replace them with addresses belonging to recipients who have agreed to receive your emails.
+3. Complete Python program
+Create email_automation.py.
+This project uses:
+- csv to read student information.
+- smtplib to connect to an email server.
+- email.message to create personalized messages.
+- getpass to enter your email app password without displaying it.
+import csv
+import smtplibfrom email.message
+import EmailMessagefrom getpass
+import getpassclass EmailAutomation:  
+def __init__(self, filename):      
+self.filename = filename 
+self.students = []
+def load_students(self):
+with open(self.filename, "r") as file:
+reader = csv.DictReader(file) 
+self.students = list(reader)    
+print("Student records loaded successfully")  
+def create_message(self, name):   
+message = EmailMessage()    
+message["Subject"] = "Student Information"
+message.set_content(f"Hello {name},\n\n""This is a personalized message.\n""Thank you!")     
+return message  
+def preview_emails(self):   
+for student in self.students:   
+message = self.create_message(student["Name"])   
+print("\nTo:", student["Email"])     
+print("Subject:", message["Subject"])
+4. Sample output
+Student records loaded successfully
+--- EMAIL AUTOMATION TOOL ---
+1. Preview Emails
+2. Send Emails
+3. Exit
+Enter choice: 1
+To: arun@example.com
+Subject: Student Information
+Hello Arun,
+This is a personalized message.
+Thank you!
+To: priya@example.com
+Subject: Student Information
+Hello Priya,
+This is a personalized message.
+Thank you!
