@@ -1,0 +1,35 @@
+Python Major Projects – Complete Collection
+Project 1 – Employee Data Analysis
+Project 1
+https://chatgpt.com/s/i_6b25485db678819182e16f0c608d88bf
+medium.com
+Libraries: Pandas, CSV, Matplotlib
+Features:
+- Load employee records from CSV.
+- Calculate average salary.
+- Count employees by department.
+- Filter employees by salary.
+- Export filtered results to another CSV.
+- Use classes and methods.
+Project 2 – COVID-19 Data Tracker
+Project 2
+https://chatgpt.com/s/i_6b25487a38788191a463405f3f003357
+databudd.com
+Libraries: Pandas, Matplotlib
+Features:
+- Load COVID-19 CSV dataset.
+- Display country-wise cases.
+- Find top 5 countries by total cases.
+- Generate a bar chart.
+- Save analysis results.
+Project 3 – Email Automation Tool
+Project 3
+https://chatgpt.com/s/i_6b25488df20c8191a062cdc6cf7c1bc9
+prateeksha.com
+Libraries: CSV, smtplib, email.message
+Features:
+- Read student names and emails from CSV.
+- Generate personalized messages.
+- Add dynamic subject and message.
+- Prepare email drafts.
+- Send emails after explicit confirmation and secure account setup.
